@@ -4,6 +4,7 @@ import axios from "axios";
 import { toast } from "react-toastify";
 
 const Register = () => {
+  const API_URL = import.meta.env.VITE_API_URL;
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
@@ -13,10 +14,7 @@ const Register = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     console.log(formData);
-    const response = await axios.post(
-      "http://localhost:3030/api/auth/register",
-      formData,
-    );
+    const response = await axios.post(`${API_URL}/api/auth/register`, formData);
 
     console.log(response.data);
 

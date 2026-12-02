@@ -3,6 +3,7 @@ import Cookies from "js-cookie";
 import { useState, useEffect } from "react";
 
 const Dashboard = () => {
+  const API_URL = import.meta.env.VITE_API_URL;
   const [messages, setMessages] = useState([]);
   // Placeholder numbers, replace with real data from your backend later
   const totalUsers = 1284;
@@ -12,7 +13,7 @@ const Dashboard = () => {
 
   useEffect(() => {
     const fetchMessages = async () => {
-      const response = await axios.get("http://localhost:3030/api/contact", {
+      const response = await axios.get(`${API_URL}/api/contact`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -22,7 +23,7 @@ const Dashboard = () => {
     };
 
     fetchMessages();
-  }, [token]);
+  }, [token, API_URL]);
 
   return (
     <div className="space-y-8">
