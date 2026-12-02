@@ -1,5 +1,7 @@
 import { NavLink, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
+import { jwtDecode } from "jwt-decode";
+import Cookies from "js-cookie";
 
 const links = [
   { to: "/admin", label: "Dashboard", end: true },
@@ -9,19 +11,18 @@ const links = [
 
 const AdminSideMenu = () => {
   const navigate = useNavigate();
-
+  const token = Cookies.get("token");
+  const decoded = jwtDecode(token);
   // Replace with real data from your auth/user state later
   const admin = {
-    name: "Admin Name",
+    name: decoded?.fullName || "Admin Name",
     role: "Administrator",
   };
 
   const initial = admin.name.charAt(0).toUpperCase();
 
   const handleLogout = () => {
-    // Adjust these keys to match what your login stores
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
+    Cookies.remove("token");
     toast.success("Logged out successfully");
     navigate("/login");
   };

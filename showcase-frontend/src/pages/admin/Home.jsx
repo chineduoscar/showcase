@@ -1,20 +1,28 @@
-const recentMessages = [
-  { id: 1, name: "John Doe", subject: "Pricing question", time: "2 min ago" },
-  {
-    id: 2,
-    name: "Mary Smith",
-    subject: "Partnership inquiry",
-    time: "1 hr ago",
-  },
-  { id: 3, name: "Samuel Okoro", subject: "Bug report", time: "3 hrs ago" },
-  { id: 4, name: "Aisha Bello", subject: "Feature request", time: "Yesterday" },
-];
+import axios from "axios";
+import Cookies from "js-cookie";
+import { useState, useEffect } from "react";
 
 const Dashboard = () => {
+  const [messages, setMessages] = useState([]);
   // Placeholder numbers, replace with real data from your backend later
   const totalUsers = 1284;
   const totalMessages = 86;
   const totalAdmins = 3;
+  const token = Cookies.get("token");
+
+  useEffect(() => {
+    const fetchMessages = async () => {
+      const response = await axios.get("http://localhost:3030/api/contact", {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      setMessages(response.data.data);
+    };
+
+    fetchMessages();
+  }, [token]);
 
   return (
     <div className="space-y-8">
@@ -45,15 +53,16 @@ const Dashboard = () => {
         <h2 className="font-semibold text-gray-800">Recent Messages</h2>
 
         <div className="mt-4 divide-y divide-gray-100">
-          {recentMessages.map((message) => (
-            <div key={message.id} className="py-3">
+          {messages.length === 0 && <p>loading...</p>}
+          {messages.slice(0, 4).map((message) => (
+            <div key={message._id} className="py-3">
               <div className="flex justify-between">
                 <p className="text-sm font-medium text-gray-800">
-                  {message.name}
+                  {message.fullName}
                 </p>
-                <span className="text-xs text-gray-400">{message.time}</span>
+                <span className="text-xs text-gray-400">{message.email}</span>
               </div>
-              <p className="text-sm text-gray-500">{message.subject}</p>
+              <p className="text-sm text-gray-500">{message.message}</p>
             </div>
           ))}
         </div>

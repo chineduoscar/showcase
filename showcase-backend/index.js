@@ -3,6 +3,8 @@ import mongoose from "mongoose";
 import dotenv from "dotenv";
 import contactRoute from "./routes/contact.route.js";
 import authRoute from "./routes/auth.route.js";
+import userRoute from "./routes/user.route.js";
+import analyticsRoute from "./routes/analytics.route.js";
 import cors from "cors";
 
 dotenv.config();
@@ -19,6 +21,8 @@ app.use(
 );
 app.use("/api/contact", contactRoute);
 app.use("/api/auth", authRoute);
+app.use("/api/user", userRoute);
+app.use("/api/analytics", analyticsRoute);
 
 const start = async () => {
   await mongoose.connect(process.env.MONGO_URI);

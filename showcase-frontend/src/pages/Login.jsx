@@ -2,8 +2,13 @@ import { Link } from "react-router-dom";
 import { useState } from "react";
 import axios from "axios";
 import { toast } from "react-toastify";
+import { useNavigate } from "react-router-dom";
+import Cookies from "js-cookie";
+import { jwtDecode } from "jwt-decode";
 
 const Login = () => {
+  const navigate = useNavigate();
+  const [isLoading, setIsLoading] = useState(false);
   const [formData, setFormData] = useState({
     email: "",
     password: "",
@@ -12,21 +17,40 @@ const Login = () => {
   const handleSubmit = async (e) => {
     try {
       e.preventDefault();
-
+      setIsLoading(true);
       const response = await axios.post(
-        "http://localhost:3000/api/auth/login",
+        "http://localhost:3030/api/auth/login",
         formData,
       );
 
+      console.log(response.data);
+      const token = response.data.token;
+      Cookies.set("token", token, {
+        expires: 3,
+      });
+      const decoded = jwtDecode(token);
+      console.log(decoded);
+
       toast.success(response.data.message);
+      if (decoded?.role === "user") {
+        navigate("/dashboard");
+      } else if (decoded?.role === "admin") {
+        navigate("/admin");
+      }
 
       setFormData({
         email: "",
         password: "",
       });
     } catch (error) {
-      console.log(error.response.data);
-      toast.error(error.response.data.message);
+      const errorMessage =
+        error.response?.data?.message ||
+        error.message ||
+        "Something went wrong. Please try again.";
+
+      toast.error(errorMessage);
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -76,7 +100,7 @@ const Login = () => {
             type="submit"
             className="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700"
           >
-            Login
+            {isLoading ? "Loading..." : "Login"}
           </button>
         </form>
 

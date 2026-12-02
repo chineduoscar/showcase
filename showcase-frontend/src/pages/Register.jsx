@@ -14,7 +14,7 @@ const Register = () => {
     e.preventDefault();
     console.log(formData);
     const response = await axios.post(
-      "http://localhost:3000/api/auth/register",
+      "http://localhost:3030/api/auth/register",
       formData,
     );
 

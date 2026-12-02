@@ -1,5 +1,4 @@
 const DashboardHome = () => {
-  // Reads the user saved at login (adjust the key to match your app)
   const user = JSON.parse(localStorage.getItem("user")) || {};
 
   const details = [
